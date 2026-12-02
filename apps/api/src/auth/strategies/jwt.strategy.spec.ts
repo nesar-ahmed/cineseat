@@ -3,6 +3,7 @@ import type { ConfigService } from '@nestjs/config';
 import type { Request } from 'express';
 import { JwtService } from '@nestjs/jwt';
 import type { Repository } from 'typeorm';
+import type { Mocked } from 'vitest';
 import { fromAuthCookie, JwtStrategy } from './jwt.strategy';
 import { AUTH_COOKIE_NAME } from '../../common/constants/session';
 import type { User } from '../../database/entities';
@@ -21,15 +22,15 @@ describe('fromAuthCookie', () => {
 });
 
 describe('JwtStrategy.validate', () => {
-  const users = { findOne: jest.fn() };
+  const users = { findOne: vi.fn() };
   const config = {
-    getOrThrow: jest.fn((key: string) => (key === 'jwtSecret' ? 'unit-test-secret-value-long-enough' : '1h')),
-  } as unknown as jest.Mocked<ConfigService>;
+    getOrThrow: vi.fn((key: string) => (key === 'jwtSecret' ? 'unit-test-secret-value-long-enough' : '1h')),
+  } as unknown as Mocked<ConfigService>;
   const strategy = new JwtStrategy(config, users as unknown as Repository<User>);
 
   const claims = { sub: 'usr_1', email: 'rina@cineseat.dev', role: 'USER' as const };
 
-  beforeEach(() => jest.clearAllMocks());
+  beforeEach(() => vi.clearAllMocks());
 
   it('returns the user the token points at, with the role read from the database', async () => {
     // A stale `role` claim in an old token must not survive: the DB row wins.

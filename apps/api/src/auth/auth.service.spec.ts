@@ -3,6 +3,7 @@ import { JwtService } from '@nestjs/jwt';
 import type { ConfigService } from '@nestjs/config';
 import { hashSync } from 'bcryptjs';
 import type { Repository } from 'typeorm';
+import type { Mocked } from 'vitest';
 import { AuthService } from './auth.service';
 import type { NotificationsService } from '../notifications/notifications.service';
 import { UsersService } from '../users/users.service';
@@ -29,23 +30,23 @@ function userRow(overrides: Partial<User> = {}): User {
 
 describe('AuthService', () => {
   const users = {
-    findOne: jest.fn(),
+    findOne: vi.fn(),
     // `create` only builds the entity in memory; `save` is the INSERT.
-    create: jest.fn((data: Partial<User>) => Object.assign(new User(), data)),
-    save: jest.fn(),
-    update: jest.fn(),
+    create: vi.fn((data: Partial<User>) => Object.assign(new User(), data)),
+    save: vi.fn(),
+    update: vi.fn(),
   };
-  const config = { get: jest.fn(), getOrThrow: jest.fn() } as unknown as jest.Mocked<ConfigService>;
+  const config = { get: vi.fn(), getOrThrow: vi.fn() } as unknown as Mocked<ConfigService>;
   const notifications = {
-    welcomeNewUser: jest.fn(() => Promise.resolve()),
-    sendTo: jest.fn(() => Promise.resolve()),
+    welcomeNewUser: vi.fn(() => Promise.resolve()),
+    sendTo: vi.fn(() => Promise.resolve()),
   };
   const notifier = notifications as unknown as NotificationsService;
   let jwt: JwtService;
   let service: AuthService;
 
   beforeEach(() => {
-    jest.clearAllMocks();
+    vi.clearAllMocks();
     config.getOrThrow.mockImplementation((key: string) =>
       key === 'jwtExpiresIn' ? '1h' : key === 'nodeEnv' ? 'test' : 'x',
     );

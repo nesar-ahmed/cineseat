@@ -1,11 +1,10 @@
-// Runs before the test suite. NestJS 12 ships ESM-only packages, and Jest can
-// only load them from our CommonJS specs on Node 24.9+; on older versions every
-// suite fails with a cryptic "Must use import to load ES Module" error.
+// Runs before the test suite. Both the API and Vitest support Node 22.12+;
+// the floor comes from the ESM-only NestJS 12 packages and the SWC toolchain.
 const [major, minor] = process.versions.node.split('.').map(Number);
-if (major < 24 || (major === 24 && minor < 9)) {
+if (major < 22 || (major === 22 && minor < 12)) {
   console.error(
-    `\n✖ The API tests need Node 24.9 or newer — this shell runs ${process.version}.\n` +
-      '  Switch with `nvm use` (see .nvmrc) or put Node 24 first on your PATH.\n',
+    `\n✖ CineSeat needs Node 22.12 or newer — this shell runs ${process.version}.\n` +
+      '  Switch with `nvm use` (see .nvmrc) or put Node 22.12+ first on your PATH.\n',
   );
   process.exit(1);
 }

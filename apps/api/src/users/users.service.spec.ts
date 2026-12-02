@@ -3,12 +3,13 @@ import type { ConfigService } from '@nestjs/config';
 import { hashSync } from 'bcryptjs';
 import { unlink } from 'node:fs/promises';
 import { FindOperator, type FindManyOptions, type Repository } from 'typeorm';
+import type { Mock, Mocked } from 'vitest';
 import { UsersService } from './users.service';
 import { verifyPassword } from '../common/security/password';
 import { User } from '../database/entities';
 import type { NotificationsService } from '../notifications/notifications.service';
 
-jest.mock('node:fs/promises', () => ({ unlink: jest.fn(() => Promise.resolve()) }));
+vi.mock('node:fs/promises', () => ({ unlink: vi.fn(() => Promise.resolve()) }));
 
 const UPLOAD_DIR = '/tmp/opencode/uploads-test';
 
@@ -31,16 +32,16 @@ function userRow(overrides: Partial<User> = {}): User {
 
 describe('UsersService', () => {
   const users = {
-    findOne: jest.fn(),
-    create: jest.fn(),
-    save: jest.fn(),
-    update: jest.fn(),
-    findAndCount: jest.fn(),
+    findOne: vi.fn(),
+    create: vi.fn(),
+    save: vi.fn(),
+    update: vi.fn(),
+    findAndCount: vi.fn(),
   };
   const config = {
-    getOrThrow: jest.fn(() => UPLOAD_DIR),
-  } as unknown as jest.Mocked<ConfigService>;
-  const notifications = { sendTo: jest.fn(() => Promise.resolve()) };
+    getOrThrow: vi.fn(() => UPLOAD_DIR),
+  } as unknown as Mocked<ConfigService>;
+  const notifications = { sendTo: vi.fn(() => Promise.resolve()) };
   const service = new UsersService(
     users as unknown as Repository<User>,
     config,
@@ -48,8 +49,8 @@ describe('UsersService', () => {
   );
 
   beforeEach(() => {
-    jest.clearAllMocks();
-    (unlink as jest.Mock).mockResolvedValue(undefined);
+    vi.clearAllMocks();
+    (unlink as Mock).mockResolvedValue(undefined);
   });
 
   it('maps a row to the public shape: hash hidden, genres split, dates ISO', () => {

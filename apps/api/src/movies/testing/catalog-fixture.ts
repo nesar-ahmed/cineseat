@@ -44,8 +44,8 @@ export async function createCatalogFixture(): Promise<Fixture> {
   await dataSource.runMigrations();
 
   const config = {
-    getOrThrow: jest.fn((key: string) => ({ timeZone: TIME_ZONE, uploadDir })[key]),
-    get: jest.fn((key: string) => ({ timeZone: TIME_ZONE, uploadDir })[key]),
+    getOrThrow: vi.fn((key: string) => ({ timeZone: TIME_ZONE, uploadDir })[key]),
+    get: vi.fn((key: string) => ({ timeZone: TIME_ZONE, uploadDir })[key]),
   } as unknown as ConfigService;
 
   const m = dataSource.manager;

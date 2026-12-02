@@ -92,14 +92,16 @@ means switching the TypeORM driver and regenerating migrations, not rewriting se
 
 | Layer     | Choice                                                              |
 | --------- | ------------------------------------------------------------------- |
+| Runtime   | Node.js 22.12+ for the API, tests and tooling                       |
 | Monorepo  | npm workspaces + Turborepo 2.11                                     |
 | Frontend  | Next.js 16 (App Router) + Tailwind CSS v3.4, React 19, TanStack Query 5 |
 | Backend   | NestJS 12 + `@nestjs/schedule` (Socket.IO is not installed yet)      |
 | DB / ORM  | TypeORM 1.1 + `better-sqlite3` (SQLite, WAL mode; migrations in TS) |
 | Sharing   | Zod 4 schemas + types in `@cineseat/shared` (tsup: CJS + ESM + dts) |
 | Auth      | `@nestjs/jwt` + `passport-jwt`, httpOnly cookie, `bcryptjs`, roles via guards |
-| Language  | TypeScript 6 (TS 7 still lacks support in the Nest/ts-jest chain)   |
+| Language  | TypeScript 6 (TS 7 still lacks support in the Nest/SWC toolchain)   |
 | Quality   | ESLint 9 flat config (shared preset), Prettier                      |
+| Testing   | Vitest 4 (Jest-compatible API) + SWC transform for decorators       |
 | API docs  | `@nestjs/swagger` — OpenAPI 3 + Swagger UI at `/docs`               |
 
 The web app reads the catalog, cinemas and showtimes from the API through TanStack Query
@@ -107,11 +109,15 @@ The web app reads the catalog, cinemas and showtimes from the API through TanSta
 `qrcode`/`pdfkit` and similar are **not installed yet**; they are added only when the phase
 that needs them starts.
 
+The development desktop runs **Node 22**, not Node 24.9+. The whole project — API, build,
+lint and tests — runs on Node 22.12+. NestJS 12 is ESM-only and the API loads it through
+Node's built-in `require(esm)`; the specs run under Vitest, which loads ESM natively. That
+avoids Jest's `require(esm)`/Node 24.9 floor, so there is no second Node runtime to install.
+
 ## Prerequisites
 
-- Node.js `24.9` or newer (`.nvmrc` pins 24.16.0), npm `11` (see `packageManager` field).
-  The API tests refuse to start on older versions — on Node 22 every Jest suite would fail
-  with "Must use import to load ES Module"; run `nvm use` first
+- Node.js `22.12` or newer (`.nvmrc` pins the Node 22 LTS line), npm `11` (see
+  `packageManager` field). The API and its test suite both run on Node 22.12+
 - Network is needed only for the initial `npm install`
 - `better-sqlite3` is a native module: `npm install` downloads a prebuilt binary for your
   platform, or compiles it from source when none is available (needs Python 3, `make` and
@@ -178,16 +184,17 @@ packages/
 | `npm run dev`        | Turbo: shared watch build + both dev servers  |
 | `npm run build`      | Build everything (cache-aware)                |
 | `npm run lint`       | ESLint across workspaces                      |
-| `npm run test`       | Jest / placeholders per workspace             |
+| `npm run test`       | Vitest / placeholders per workspace           |
 | `npm run typecheck`  | Full TypeScript verification                  |
 | `npm run db:migrate` | Apply pending TypeORM migrations (`@cineseat/api`) |
 | `npm run db:seed`    | Idempotent demo seed                          |
 | `npm run setup`      | install + migrate + seed                      |
 
-`npm run test` passes `--experimental-vm-modules` to Node: NestJS 12 ships ESM-only
-packages, and Jest needs that flag — and Node 24.9+ — to load them from a CommonJS test
-file. A `pretest` check (`apps/api/scripts/check-node.mjs`) stops early with a clear
-message when the shell runs an older Node.
+`npm run test` runs the API's Jest-style suites with Vitest 4. Vitest loads NestJS 12's
+ESM-only packages natively on Node 22, and SWC applies the same decorator metadata as the
+build; the specs keep the familiar `describe`, `it`, `expect` and `vi` globals. A `pretest`
+check (`apps/api/scripts/check-node.mjs`) stops early with a clear message when the shell
+runs older than Node 22.12.
 
 ## Database
 

@@ -17,7 +17,7 @@ const handler = {};
 const controller = {};
 
 describe('RolesGuard', () => {
-  const required = jest.fn();
+  const required = vi.fn();
   const reflector = { getAllAndOverride: required } as unknown as Reflector;
   const guard = new RolesGuard(reflector);
 

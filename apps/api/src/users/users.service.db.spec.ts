@@ -21,7 +21,7 @@ describe('UsersService (SQLite)', () => {
     dir = mkdtempSync(join(tmpdir(), 'cineseat-users-'));
     dataSource = await new DataSource(buildDataSourceOptions(join(dir, 'test.db'))).initialize();
     await dataSource.runMigrations();
-    const config = { getOrThrow: jest.fn(() => join(dir, 'uploads')) } as unknown as ConfigService;
+    const config = { getOrThrow: vi.fn(() => join(dir, 'uploads')) } as unknown as ConfigService;
     const notifications = new NotificationsService(
       dataSource.getRepository(Notification),
       new InventoryLane(dataSource),
