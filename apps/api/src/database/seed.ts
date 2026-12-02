@@ -112,31 +112,31 @@ async function seed(manager: EntityManager): Promise<void> {
     {
       email: 'rina@cineseat.dev',
       name: 'Rina Ahmed',
-      phone: '01700000001',
+      phone: '000001',
       preferredCity: 'Dhaka',
     },
     {
       email: 'karim@cineseat.dev',
       name: 'Karim Hossain',
-      phone: '01700000002',
+      phone: '000002',
       preferredCity: 'Dhaka',
     },
     {
       email: 'sadia@cineseat.dev',
       name: 'Sadia Islam',
-      phone: '01700000003',
+      phone: '000003',
       preferredCity: 'Chattogram',
     },
     {
       email: 'tanvir@cineseat.dev',
       name: 'Tanvir Rahman',
-      phone: '01700000004',
+      phone: '000004',
       preferredCity: 'Chattogram',
     },
     {
       email: 'mim@cineseat.dev',
       name: 'Mim Chowdhury',
-      phone: '01700000005',
+      phone: '000005',
       preferredCity: 'Dhaka',
     },
   ];

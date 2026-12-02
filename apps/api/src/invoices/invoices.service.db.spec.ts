@@ -111,7 +111,7 @@ describe('InvoicesService (SQLite)', () => {
       await users.save({
         email: 'alice@cineseat.dev',
         name: 'Alice Rahman',
-        phone: '01700000001',
+        phone: '000001',
         passwordHash: 'x',
       })
     ).id;
@@ -147,7 +147,7 @@ describe('InvoicesService (SQLite)', () => {
       seatCount: 3,
       paymentMethod: 'Visa •••• 0001',
       seller: SELLER,
-      buyer: { name: 'Alice Rahman', email: 'alice@cineseat.dev', phone: '01700000001' },
+      buyer: { name: 'Alice Rahman', email: 'alice@cineseat.dev', phone: '000001' },
       coupon: { code: 'WEEKEND10', description: '10% off weekend shows' },
       refunds: [],
       payment: { provider: 'mock', status: 'SUCCESS', method: 'Visa •••• 0001' },

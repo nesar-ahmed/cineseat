@@ -56,7 +56,7 @@ describe('AdminUsersService (SQLite)', () => {
       await repo.save({
         email: 'ada@cineseat.dev',
         name: 'Ada',
-        phone: '01800000000',
+        phone: '000000',
         passwordHash: 'x',
         role: 'ADMIN',
       })
@@ -86,7 +86,7 @@ describe('AdminUsersService (SQLite)', () => {
       expect(byName.Alice).toMatchObject({
         id: f.users.alice,
         email: 'alice@cineseat.dev',
-        phone: '01700000001',
+        phone: '000001',
         role: 'USER',
         createdAt: at(-10 * DAY).toISOString(),
         stats: { paidBookings: 1, spent: 80000, refunded: 0, lastBookingAt: at(1).toISOString() },
@@ -112,7 +112,7 @@ describe('AdminUsersService (SQLite)', () => {
     it('finds accounts by name, email, phone or id', async () => {
       expect(names(await list({ search: 'ALI' }))).toEqual(['Alice']);
       expect(names(await list({ search: 'carol@cineseat' }))).toEqual(['Carol']);
-      expect(names(await list({ search: '0180' }))).toEqual(['Ada']);
+      expect(names(await list({ search: '000000' }))).toEqual(['Ada']);
       expect(names(await list({ search: f.users.bob }))).toEqual(['Bob']);
       expect((await list({ search: '%' })).total).toBe(0);
     });

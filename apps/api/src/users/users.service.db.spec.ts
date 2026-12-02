@@ -60,13 +60,13 @@ describe('UsersService (SQLite)', () => {
 
   it('updateProfile writes only the fields that were sent', async () => {
     const rina = await service.findByEmailWithSecret('rina@cineseat.dev');
-    await service.updateProfile(rina!.id, { phone: '01700000001' });
+    await service.updateProfile(rina!.id, { phone: '000001' });
     await service.updateProfile(rina!.id, { preferredGenres: ['Drama', 'Drama', 'Action'] });
 
     const stored = await service.findById(rina!.id);
     expect(stored).toMatchObject({
       name: 'Rina Ahmed',
-      phone: '01700000001',
+      phone: '000001',
       preferredGenres: 'Drama,Action',
     });
   });

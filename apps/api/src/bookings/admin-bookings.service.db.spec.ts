@@ -181,7 +181,7 @@ describe('AdminBookingsService (SQLite)', () => {
         coupon: { code: 'FLAT100', description: '৳100 off 3 seats or more' },
         payments: [],
       });
-      expect((await service.detail(ids.alice)).buyer.phone).toBe('01700000001');
+      expect((await service.detail(ids.alice)).buyer.phone).toBe('000001');
     });
 
     it('404s for unknown ids', async () => {

@@ -86,7 +86,7 @@ export async function createCheckoutFlowFixture(): Promise<CheckoutFlowFixture> 
       await repo(User).save({
         email: `${name}@cineseat.dev`,
         name: name[0].toUpperCase() + name.slice(1),
-        phone: name === 'alice' ? '01700000001' : null,
+        phone: name === 'alice' ? '000001' : null,
         passwordHash: 'x',
       })
     ).id;

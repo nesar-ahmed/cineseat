@@ -16,7 +16,7 @@ function userRow(overrides: Partial<User> = {}): User {
     email: 'rina@cineseat.dev',
     passwordHash: hashSync('User@123', 4),
     name: 'Rina Ahmed',
-    phone: '01700000001',
+    phone: '000001',
     avatarPath: null,
     role: 'USER',
     preferredCity: 'Dhaka',
