@@ -14,7 +14,7 @@ export const MockEventSchema = z.object({
     ref: z.string().min(1),
     amount: z.number().int().min(0),
     currency: z.string(),
-    /** "Visa •••• 4242", "bKash 017•••••678" — never a full card number. */
+    /** "Visa •••• 0001", "bKash 017•••••000" — never a full card number. */
     method: z.string().nullable(),
     /** Why a payment failed. */
     reason: z.string().nullable(),

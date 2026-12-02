@@ -13,7 +13,7 @@ import { CalendarDateSchema } from './movies';
  * provider's webhook. Money is in poisha (৳1 = 100); instants are ISO UTC.
  */
 
-/** How the buyer paid, from what the provider reported ("Visa •••• 4242", "bKash 017•••••678"). */
+/** How the buyer paid, from what the provider reported ("Visa •••• 0001", "bKash 017•••••000"). */
 export const PaymentChannel = z.enum(['CARD', 'BKASH', 'NAGAD']);
 export type PaymentChannel = z.infer<typeof PaymentChannel>;
 

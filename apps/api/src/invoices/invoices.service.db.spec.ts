@@ -22,7 +22,7 @@ const at = (minutes: number) => new Date(NOW.getTime() + minutes * MINUTE);
 const SECRET = 'test-only-mock-payment-secret';
 const VISA_OK = {
   method: 'CARD',
-  cardNumber: '4242424242424242',
+  cardNumber: '0000000000000001',
   expiry: '12/30',
   cvc: '123',
   name: 'Alice',
@@ -145,12 +145,12 @@ describe('InvoicesService (SQLite)', () => {
       amountPaid: 135000,
       amountRefunded: 0,
       seatCount: 3,
-      paymentMethod: 'Visa •••• 4242',
+      paymentMethod: 'Visa •••• 0001',
       seller: SELLER,
       buyer: { name: 'Alice Rahman', email: 'alice@cineseat.dev', phone: '01700000001' },
       coupon: { code: 'WEEKEND10', description: '10% off weekend shows' },
       refunds: [],
-      payment: { provider: 'mock', status: 'SUCCESS', method: 'Visa •••• 4242' },
+      payment: { provider: 'mock', status: 'SUCCESS', method: 'Visa •••• 0001' },
     });
     // The number is stable and readable: the settlement year and the booking code.
     expect(invoice.number).toBe(`INV-2026-${invoice.bookingCode.replace('CS-', '')}`);

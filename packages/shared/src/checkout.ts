@@ -73,7 +73,7 @@ export const BookingPaymentSchema = z.object({
   id: z.string(),
   status: PaymentStatus,
   amount: z.number().int().min(0),
-  /** "Visa •••• 4242", once the provider says how the buyer paid. */
+  /** "Visa •••• 0001", once the provider says how the buyer paid. */
   method: z.string().nullable(),
   /** Why it failed or was refunded, in words a buyer can read. */
   failureReason: z.string().nullable(),

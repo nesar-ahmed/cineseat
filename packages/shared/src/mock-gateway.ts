@@ -5,24 +5,28 @@ import { z } from 'zod';
  * payment page plus a signed webhook), but it never moves money and it refuses
  * real card numbers: only the cards and wallet codes below are accepted, and
  * each one decides the outcome.
+ *
+ * The numbers are deliberately impossible dummy values (they start with zeros),
+ * not real or issuer-issued test cards, so they are safe to commit. The brand
+ * only names the icon shown on the payment page.
  */
 export const MOCK_TEST_CARDS = [
-  { number: '4242424242424242', brand: 'Visa', outcome: 'SUCCEEDED', label: 'Payment succeeds' },
+  { number: '0000000000000001', brand: 'Visa', outcome: 'SUCCEEDED', label: 'Payment succeeds' },
   {
-    number: '5555555555554444',
+    number: '0000000000000002',
     brand: 'Mastercard',
     outcome: 'SUCCEEDED',
     label: 'Payment succeeds',
   },
   {
-    number: '4000000000000002',
+    number: '0000000000000003',
     brand: 'Visa',
     outcome: 'FAILED',
     label: 'Card declined',
     message: 'Your card was declined.',
   },
   {
-    number: '4000000000009995',
+    number: '0000000000000004',
     brand: 'Visa',
     outcome: 'FAILED',
     label: 'Insufficient funds',
@@ -62,7 +66,7 @@ const Wallet = {
   wallet: z
     .string()
     .trim()
-    .regex(/^01[3-9]\d{8}$/, 'Enter an 11-digit mobile number, e.g. 01712345678'),
+    .regex(/^01[3-9]\d{8}$/, 'Enter an 11-digit mobile number, e.g. 01700000000'),
   otp: z
     .string()
     .trim()

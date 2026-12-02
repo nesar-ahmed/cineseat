@@ -4,7 +4,9 @@
     "outDir": "./dist",
     "rootDir": "./src",
     // specs are typechecked here but excluded by tsconfig.build.json
-    "types": ["node", "jest"]
+    "types": ["node", "jest"],
+    // Keep the incremental cache out of the repo (dev, typecheck and build).
+    "tsBuildInfoFile": "./node_modules/.cache/tsconfig.tsbuildinfo"
   },
   "include": ["src"]
 }

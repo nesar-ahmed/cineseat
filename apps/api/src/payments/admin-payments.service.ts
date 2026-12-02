@@ -22,8 +22,8 @@ import { fromSqlTime, placeholders, sqlTime, type SqlValue } from '../database/i
 import { containsPattern } from '../movies/movie-filters';
 
 /**
- * How the buyer paid, from the provider's description of it ("Visa •••• 4242",
- * "bKash 017•••••678"); null until the provider has said.
+ * How the buyer paid, from the provider's description of it ("Visa •••• 0001",
+ * "bKash 017•••••000"); null until the provider has said.
  */
 const CHANNEL = `(CASE
   WHEN p."method" IS NULL OR p."method" = '' THEN NULL

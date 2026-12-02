@@ -20,9 +20,9 @@ export const at = (minutes: number) => new Date(NOW.getTime() + minutes * MINUTE
 const SECRET = 'test-only-mock-payment-secret';
 const card = (cardNumber: string) =>
   ({ method: 'CARD', cardNumber, expiry: '12/30', cvc: '123', name: 'Buyer' }) as const;
-export const VISA_OK = card('4242424242424242');
-export const DECLINED = card('4000000000000002');
-export const BKASH_OK = { method: 'BKASH', wallet: '01712345678', otp: '123456' } as const;
+export const VISA_OK = card('0000000000000001');
+export const DECLINED = card('0000000000000003');
+export const BKASH_OK = { method: 'BKASH', wallet: '01700000000', otp: '123456' } as const;
 
 export type BuyerName = 'alice' | 'bob' | 'carol' | 'dave';
 

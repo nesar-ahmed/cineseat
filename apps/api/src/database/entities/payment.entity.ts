@@ -31,7 +31,7 @@ export class Payment {
   @Column('text')
   status: string;
 
-  /** How the buyer paid, as the provider reports it ("Visa •••• 4242", "bKash 01•••••5678"). */
+  /** How the buyer paid, as the provider reports it ("Visa •••• 0001", "bKash 017•••••000"). */
   @Column('text', { nullable: true })
   method: string | null;
 

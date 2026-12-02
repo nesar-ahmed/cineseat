@@ -69,7 +69,7 @@ describe('AdminBookingsService (SQLite)', () => {
         discount: 0,
         paid: 50000,
         refunded: 0,
-        payment: { status: 'SUCCESS', method: 'Visa •••• 4242', attempts: 2 },
+        payment: { status: 'SUCCESS', method: 'Visa •••• 0001', attempts: 2 },
       });
       const dave = page.items.find((item) => item.id === ids.dave)!;
       // A hold that ended shows the seats it held; the money went back.
@@ -146,7 +146,7 @@ describe('AdminBookingsService (SQLite)', () => {
       expect(bob.payments[1]).toMatchObject({
         provider: 'mock',
         amount: 50000,
-        method: 'Visa •••• 0002',
+        method: 'Visa •••• 0003',
         failureReason: expect.stringMatching(/declined/i),
       });
       expect(bob.payments[0].providerRef).toMatch(/\S+/);

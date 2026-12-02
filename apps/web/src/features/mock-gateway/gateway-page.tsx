@@ -245,7 +245,7 @@ function PayForm({
                   id={`${id}-number`}
                   inputMode="numeric"
                   autoComplete="cc-number"
-                  placeholder="4242 4242 4242 4242"
+                  placeholder="0000 0000 0000 0001"
                   value={card.cardNumber}
                   onChange={(event) =>
                     setCard({ ...card, cardNumber: groupDigits(event.target.value) })
@@ -307,7 +307,7 @@ function PayForm({
                   id={`${id}-wallet`}
                   inputMode="tel"
                   autoComplete="tel"
-                  placeholder="01712345678"
+                  placeholder="01700000000"
                   maxLength={11}
                   value={wallet.wallet}
                   onChange={(event) =>
@@ -354,7 +354,7 @@ function PayForm({
           method={method}
           onCard={fillCard}
           onWallet={(otp) => {
-            setWallet((current) => ({ wallet: current.wallet || '01712345678', otp }));
+            setWallet((current) => ({ wallet: current.wallet || '01700000000', otp }));
             setErrors({});
           }}
         />
@@ -523,7 +523,7 @@ function Skeleton() {
   );
 }
 
-/** `4242424242424242` → `4242 4242 4242 4242` (digits only, up to 19). */
+/** `0000000000000001` → `0000 0000 0000 0001` (digits only, up to 19). */
 function groupDigits(value: string): string {
   return value
     .replace(/\D/g, '')

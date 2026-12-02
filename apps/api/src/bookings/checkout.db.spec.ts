@@ -28,12 +28,12 @@ const at = (minutes: number) => new Date(NOW.getTime() + minutes * MINUTE);
 const SECRET = 'test-only-mock-payment-secret';
 const VISA_OK = {
   method: 'CARD',
-  cardNumber: '4242424242424242',
+  cardNumber: '0000000000000001',
   expiry: '12/30',
   cvc: '123',
   name: 'Alice',
 } as const;
-const VISA_DECLINED = { ...VISA_OK, cardNumber: '4000000000000002' } as const;
+const VISA_DECLINED = { ...VISA_OK, cardNumber: '0000000000000003' } as const;
 
 /**
  * Checkout end to end on a real SQLite file: hold → quote → pay → the test
@@ -257,9 +257,9 @@ describe('Checkout and mock payments (SQLite)', () => {
     expect(sent).toHaveLength(1);
     expect(sent[0]).toMatchObject({
       type: 'payment.succeeded',
-      data: { ref, amount: 72000, currency: 'BDT', method: 'Visa •••• 4242', reason: null },
+      data: { ref, amount: 72000, currency: 'BDT', method: 'Visa •••• 0001', reason: null },
     });
-    expect(JSON.stringify(sent[0])).not.toContain('4242424242424242');
+    expect(JSON.stringify(sent[0])).not.toContain('0000000000000001');
 
     await expect(deliver()).resolves.toEqual({ received: true, outcome: 'confirmed' });
 
@@ -271,7 +271,7 @@ describe('Checkout and mock payments (SQLite)', () => {
       discount: 8000,
       total: 72000,
       coupon: { code: 'WEEKEND10' },
-      payment: { status: 'SUCCESS', amount: 72000, method: 'Visa •••• 4242' },
+      payment: { status: 'SUCCESS', amount: 72000, method: 'Visa •••• 0001' },
       show: { date: '2026-11-14', time: '12:00', movie: { title: 'Midnight Express' } },
     });
     expect(booking.code).toMatch(/^CS-[0-9A-F]{8}$/);
@@ -333,7 +333,7 @@ describe('Checkout and mock payments (SQLite)', () => {
       payment: {
         status: 'FAILED',
         failureReason: 'Your card was declined.',
-        method: 'Visa •••• 0002',
+        method: 'Visa •••• 0003',
       },
     });
     await expect(holds.current(alice, NOW)).resolves.toMatchObject({ id: mine.id });
@@ -342,13 +342,13 @@ describe('Checkout and mock payments (SQLite)', () => {
     expect(second.paymentId).not.toBe(first.paymentId);
     await gateway.pay(
       refOf(second),
-      { method: 'BKASH', wallet: '01712345678', otp: '123456' },
+      { method: 'BKASH', wallet: '01700000000', otp: '123456' },
       at(1),
     );
     await expect(deliver(undefined, at(1))).resolves.toMatchObject({ outcome: 'confirmed' });
     await expect(bookings.findOne(alice, mine.id)).resolves.toMatchObject({
       status: 'CONFIRMED',
-      payment: { status: 'SUCCESS', method: 'bKash 017•••••678' },
+      payment: { status: 'SUCCESS', method: 'bKash 017•••••000' },
     });
   });
 
@@ -398,7 +398,7 @@ describe('Checkout and mock payments (SQLite)', () => {
     const refusal = (input: Parameters<MockGatewayService['pay']>[1]) =>
       gateway.pay(ref, input, NOW).catch((e: Error) => e);
 
-    const realCard = await refusal({ ...VISA_OK, cardNumber: '4111111111111111' });
+    const realCard = await refusal({ ...VISA_OK, cardNumber: '9999999999999999' });
     expect(realCard).toBeInstanceOf(BadRequestException);
     expect((realCard as Error).message).toBe(
       'cardNumber: This is a test gateway: use one of the test cards. Real cards are never charged.',
@@ -406,7 +406,7 @@ describe('Checkout and mock payments (SQLite)', () => {
     expect(await refusal({ ...VISA_OK, expiry: '10/26' })).toMatchObject({
       message: 'expiry: This card has expired.',
     });
-    expect(await refusal({ method: 'NAGAD', wallet: '01812345678', otp: '111111' })).toMatchObject({
+    expect(await refusal({ method: 'NAGAD', wallet: '01800000000', otp: '111111' })).toMatchObject({
       message: 'otp: Wrong code. In test mode, 123456 approves and 000000 declines.',
     });
     expect(sent).toHaveLength(0); // refusals decide nothing

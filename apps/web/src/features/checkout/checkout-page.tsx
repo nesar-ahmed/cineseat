@@ -274,7 +274,7 @@ function CheckoutForm({
             <p className="mt-3 text-sm leading-relaxed text-ink-300">
               Next you go to <span className="font-semibold text-ink-100">CineSeat Test Pay</span>,
               our test payment page, and come straight back here. Pay with a test card such as{' '}
-              <span className="font-mono text-ink-100">4242 4242 4242 4242</span> or a bKash/Nagad
+              <span className="font-mono text-ink-100">0000 0000 0000 0001</span> or a bKash/Nagad
               test code — no real money moves and real cards are not accepted.
             </p>
           </section>

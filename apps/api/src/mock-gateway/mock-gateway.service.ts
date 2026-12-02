@@ -33,7 +33,7 @@ const WALLET_LABEL = { BKASH: 'bKash', NAGAD: 'Nagad' } as const;
  * up by its unguessable reference; the outcome comes only from the published
  * test cards and wallet codes (real card numbers are refused), and it is
  * reported to the merchant through a signed webhook, like a real provider.
- * Card numbers are never stored or logged: events carry "Visa •••• 4242".
+ * Card numbers are never stored or logged: events carry "Visa •••• 0001".
  */
 @Injectable()
 export class MockGatewayService {

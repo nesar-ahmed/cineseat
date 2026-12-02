@@ -28,12 +28,12 @@ const at = (minutes: number) => new Date(NOW.getTime() + minutes * MINUTE);
 const SECRET = 'test-only-mock-payment-secret';
 const VISA_OK = {
   method: 'CARD',
-  cardNumber: '4242424242424242',
+  cardNumber: '0000000000000001',
   expiry: '12/30',
   cvc: '123',
   name: 'Alice',
 } as const;
-const VISA_DECLINED = { ...VISA_OK, cardNumber: '4000000000000002' } as const;
+const VISA_DECLINED = { ...VISA_OK, cardNumber: '0000000000000003' } as const;
 /** The fixture's Saturday show: 12:00 on 14 Nov in Dhaka, a 3×4 hall (A ৳400, B ৳500, C ৳600). */
 const SAT = new Date('2026-11-14T06:00:00.000Z');
 const beforeSat = (hours: number) => new Date(SAT.getTime() - hours * HOUR);

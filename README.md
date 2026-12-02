@@ -270,13 +270,14 @@ page plus webhooks, the way SSLCommerz, bKash or Stripe would.
    PENDING payment and extends the hold once by `PAYMENT_WINDOW_MINUTES`. It answers with
    `redirectUrl`: the gateway's payment page (`/pay/mock/:ref` in the web app).
 2. The payment page pays with test data only — real card numbers are refused, card numbers
-   are never stored or logged:
+   are never stored or logged. The numbers below are deliberately impossible dummy values
+   (they start with zeros), not real cards; the brand only names the icon:
 
    | Test card | Result |
    | --- | --- |
-   | `4242 4242 4242 4242` (Visa), `5555 5555 5555 4444` (Mastercard) | approved |
-   | `4000 0000 0000 0002` | declined |
-   | `4000 0000 0000 9995` | insufficient funds |
+   | `0000 0000 0000 0001` (Visa), `0000 0000 0000 0002` (Mastercard) | approved |
+   | `0000 0000 0000 0003` | declined |
+   | `0000 0000 0000 0004` | insufficient funds |
 
    Any future expiry and CVC. bKash / Nagad: any `01XXXXXXXXX` number, code `123456` approves,
    `000000` declines.

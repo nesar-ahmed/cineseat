@@ -23,7 +23,7 @@ const daysAgo = (days: number) => new Date(NOW.getTime() - days * DAY);
 const SECRET = 'test-only-mock-payment-secret';
 const VISA_OK = {
   method: 'CARD',
-  cardNumber: '4242424242424242',
+  cardNumber: '0000000000000001',
   expiry: '12/30',
   cvc: '123',
   name: 'Buyer',

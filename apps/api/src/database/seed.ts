@@ -664,7 +664,7 @@ async function seed(manager: EntityManager): Promise<void> {
         provider: 'mock',
         providerRef: `seed_${bookingId}`,
         status: 'SUCCESS',
-        method: 'Visa •••• 4242',
+        method: 'Visa •••• 0001',
         createdAt: boughtAt,
         completedAt: boughtAt,
         amount: total,

@@ -81,7 +81,7 @@ describe('AdminPaymentsService (SQLite)', () => {
     expect(bobPaid).toMatchObject({
       provider: 'mock',
       amount: 50000,
-      method: 'Visa •••• 4242',
+      method: 'Visa •••• 0001',
       channel: 'CARD',
       failureReason: null,
       completedAt: at(5).toISOString(),
@@ -97,7 +97,7 @@ describe('AdminPaymentsService (SQLite)', () => {
     });
     expect(bobPaid.createdAt).toBe(at(5).toISOString());
     expect(bobDeclined).toMatchObject({
-      method: 'Visa •••• 0002',
+      method: 'Visa •••• 0003',
       failureReason: expect.stringMatching(/declined/i),
     });
     expect(erinPaid).toMatchObject({ channel: 'BKASH', method: expect.stringMatching(/^bKash/) });
